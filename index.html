@@ -1,68 +1,806 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My homepage</title>
+    <title>Weiqi Guan (关伟琪) | Fudan University</title>
+    <!-- 引入 Google Fonts 提升学术排版质感 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    
     <style>
+        :root {
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent-color: #1d4ed8;
+            --accent-hover: #1e40af;
+            --accent-soft: #eff6ff;
+            --border-color: #e2e8f0;
+            --tag-pde-bg: #f0fdf4;
+            --tag-pde-text: #15803d;
+            --tag-gnn-bg: #eff6ff;
+            --tag-gnn-text: #1d4ed8;
+            --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0b1120;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --accent-color: #60a5fa;
+            --accent-hover: #93c5fd;
+            --accent-soft: rgba(59, 130, 246, 0.15);
+            --border-color: #334155;
+            --tag-pde-bg: rgba(34, 197, 94, 0.15);
+            --tag-pde-text: #4ade80;
+            --tag-gnn-bg: rgba(59, 130, 246, 0.15);
+            --tag-gnn-text: #60a5fa;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            max-width: 800px;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.65;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* 顶部导航栏 */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.25s ease;
+        }
+
+        [data-theme="dark"] nav {
+            background-color: rgba(15, 23, 42, 0.85);
+        }
+
+        .nav-container {
+            max-width: 1120px;
             margin: 0 auto;
-            padding: 20px;
-            color: #333;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
-        header {
-            text-align: center;
-            padding: 20px 0;
-        }
-        h1 {
-            color: #2c3e50;
-        }
-        a {
-            color: #3498db;
+
+        .nav-brand {
+            font-family: 'Newsreader', serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
             text-decoration: none;
         }
-        a:hover {
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .theme-toggle {
+            background: var(--accent-soft);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--accent-color);
+        }
+
+        /* 主容器：双栏布局 */
+        .main-wrapper {
+            max-width: 1120px;
+            margin: 36px auto;
+            padding: 0 24px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* 左侧个人信息栏 */
+        .sidebar {
+            position: sticky;
+            top: 84px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .avatar-box {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Newsreader', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            box-shadow: 0 8px 16px rgba(29, 78, 216, 0.2);
+            overflow: hidden;
+        }
+
+        /* 如果你有个人照片，取消下面注释并放入 img 标签即可 */
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-name {
+            font-family: 'Newsreader', serif;
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .profile-role {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .profile-affil {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            text-align: left;
+            border-top: 1px solid var(--border-color);
+            padding-top: 18px;
+        }
+
+        .social-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            transition: background 0.2s, color 0.2s;
+            word-break: break-all;
+        }
+
+        .social-item:hover {
+            background: var(--accent-soft);
+            color: var(--accent-color);
+        }
+
+        .social-item svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            fill: currentColor;
+        }
+
+        /* 右侧内容卡片 */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 28px 32px;
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-family: 'Newsreader', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bio-text {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            margin-bottom: 18px;
+        }
+
+        .bio-text a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .bio-text a:hover {
             text-decoration: underline;
+        }
+
+        /* 研究方向网格 */
+        .research-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .research-box {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 18px;
+        }
+
+        .research-box h3 {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .research-box p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* 论文筛选标签栏 */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 4px 12px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        /* 论文列表样式 */
+        .pub-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .pub-item {
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .pub-item:last-child {
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .pub-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-pde {
+            background: var(--tag-pde-bg);
+            color: var(--tag-pde-text);
+        }
+
+        .badge-gnn {
+            background: var(--tag-gnn-bg);
+            color: var(--tag-gnn-text);
+        }
+
+        .badge-year {
+            background: var(--bg-color);
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        .pub-title {
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            line-height: 1.45;
+        }
+
+        .pub-title a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .pub-title a:hover {
+            color: var(--accent-color);
+        }
+
+        .pub-authors {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .pub-authors strong {
+            color: var(--text-primary);
+            font-weight: 600;
+            text-decoration: underline;
+            text-decoration-color: var(--accent-color);
+        }
+
+        .pub-venue {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .pub-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            padding: 3px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            background: var(--bg-color);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-link:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+            background: var(--accent-soft);
+        }
+
+        .pub-abstract {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 14px;
+            background: var(--bg-color);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 0 8px 8px 0;
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .pub-abstract.show {
+            display: block;
+        }
+
+        /* 专利与教育背景 */
+        .simple-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .simple-list li {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            padding-left: 16px;
+            position: relative;
+        }
+
+        .simple-list li::before {
+            content: "•";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            margin-top: 20px;
+        }
+
+        /* 响应式适配手机/平板 */
+        @media (max-width: 860px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .sidebar {
+                position: static;
+            }
+            .research-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to my homepage!</h1>
-        <p>My name is <strong>Weiqi Guan</strong></p>
-    </header>
-    
-    <section>
-        <h2>About me</h2>
-        <p>I am currently a Ph.D. candidate (admitted in 2022) at the School of Mathematical Sciences, Fudan University, 
-            under the supervision of Prof. Bobo Hua. My research focuses on analysis on graphs and graph neural networks. 
-             </p>
-    </section>
-    
-    <section>
-        <h2>Preprint</h2>
-        <ul>
-            <li><a href="#">Existence of normalized solutions to nonlinear Schrodinger equations with potential on lattice graphs</a></li>
-            <li><a href="#">Measuring Over-smoothing beyond Dirichlet energy(with Zihao Shi)</a></li>
-            <li><a href="#">Solving Oversmoothing in GNNs via Nonlocal Message Passing: Algebraic Smoothing and Depth Scalability(with Junlin He)</a></li>
-            <li><a href="#">Constrained variational problems on perturbed lattice graphs</a></li>
-        </ul>
-    </section>
 
-    <section>
-        <h2>Patent</h2>
-        <ul>
-            <li><a href="#">视网膜下积液区分割与体积计算方法、系统、产品及终端</a></li>
-        </ul>
-    </section>
-    
-    <section>
-        <h2>Contact me</h2>
-        <p>email：<a href="mailto:your-email@example.com">24110180016@m.fudan.edu.cn</a></p>
-        <p>GitHub：<a href="https://github.com/your-username">WhichGuan123</a></p>
-    </section>
+    <!-- 顶部导航 -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-brand">Weiqi Guan</a>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#publications">Publications</a>
+                <a href="#patents">Patents</a>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Dark Mode">🌙 Dark</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主体双栏内容 -->
+    <div class="main-wrapper">
+        
+        <!-- 左侧栏：个人名片 -->
+        <aside class="sidebar">
+            <div class="avatar-box">
+                <!-- 如需使用个人照片，将下方 WG 替换为 <img src="avatar.jpg" alt="Weiqi Guan"> -->
+                WG
+            </div>
+            <h1 class="profile-name">Weiqi Guan</h1>
+            <p class="profile-role">Ph.D. Candidate in Mathematics</p>
+            <p class="profile-affil">School of Mathematical Sciences<br>Fudan University, Shanghai</p>
+
+            <div class="social-links">
+                <a href="mailto:24110180016@m.fudan.edu.cn" class="social-item">
+                    <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                    <span>24110180016@m.fudan.edu.cn</span>
+                </a>
+                <a href="https://scholar.google.com/citations?user=Ti7sM2IAAAAJ" target="_blank" rel="noopener" class="social-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/></svg>
+                    <span>Google Scholar</span>
+                </a>
+                <a href="https://github.com/WhichGuan123" target="_blank" rel="noopener" class="social-item">
+                    <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    <span>GitHub (@WhichGuan123)</span>
+                </a>
+                <div class="social-item" style="cursor: default;">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <span>Shanghai, China</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 右侧栏：详细内容 -->
+        <main class="content-area">
+            
+            <!-- About Me -->
+            <section id="about" class="section-card">
+                <h2 class="section-title">About Me</h2>
+                <p class="bio-text">
+                    I am a Ph.D. candidate in Mathematics at the <strong>School of Mathematical Sciences, Fudan University</strong> (admitted in 2022), advised by <a href="https://homepage.fudan.edu.cn/bobohua/" target="_blank" rel="noopener">Prof. Bobo Hua</a>. 
+                </p>
+                <p class="bio-text">
+                    My research bridges <strong>discrete geometric analysis</strong> and <strong>deep learning on graphs</strong>. On the pure mathematics side, I investigate nonlinear partial differential equations, variational problems, and Liouville-type theorems on lattice graphs and graphs with polynomial volume growth. On the machine learning side, I apply weighted graph calculus and spectral theory to analyze and resolve fundamental bottlenecks in Graph Neural Networks (GNNs), such as over-smoothing and depth scalability.
+                </p>
+
+                <div class="research-grid">
+                    <div class="research-box">
+                        <h3>📐 Analysis & PDEs on Graphs</h3>
+                        <p>Normalized solutions to nonlinear Schrödinger equations, constrained variational problems on perturbed lattice graphs, and stable solutions to Lane–Emden & Liouville equations.</p>
+                    </div>
+                    <div class="research-box">
+                        <h3>🕸️ Graph Neural Networks</h3>
+                        <p>Higher-order spectral metrics for over-smoothing, nonlocal message passing architectures, algebraic smoothing dynamics, and depth scalability in deep GNNs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preprints & Publications -->
+            <section id="publications" class="section-card">
+                <h2 class="section-title">
+                    <span>Preprints &amp; Papers</span>
+                    <div class="filter-tabs">
+                        <button class="filter-btn active" data-filter="all">All (6)</button>
+                        <button class="filter-btn" data-filter="pde">Graph PDEs (4)</button>
+                        <button class="filter-btn" data-filter="gnn">Graph ML (2)</button>
+                    </div>
+                </h2>
+
+                <div class="pub-list">
+
+                    <!-- Paper 1 -->
+                    <article class="pub-item" data-category="pde">
+                        <div class="pub-header">
+                            <span class="badge badge-pde">Analysis on Graphs</span>
+                            <span class="badge badge-year">2026</span>
+                        </div>
+                        <div class="pub-title">
+                            <a href="https://arxiv.org/abs/2610.41137" target="_blank" rel="noopener">
+                                Nonexistence of Stable Solutions to the Liouville Equation on Graphs with Polynomial Volume Growth
+                            </a>
+                        </div>
+                        <div class="pub-authors"><strong>Weiqi Guan</strong></div>
+                        <div class="pub-venue">arXiv preprint arXiv:2610.41137</div>
+                        <div class="pub-actions">
+                            <a href="https://arxiv.org/abs/2610.41137" target="_blank" rel="noopener" class="btn-link">arXiv</a>
+                            <a href="https://arxiv.org/pdf/2610.41137" target="_blank" rel="noopener" class="btn-link">PDF</a>
+                            <button class="btn-link toggle-abs">Abstract</button>
+                        </div>
+                        <div class="pub-abstract">
+                            We investigate stable solutions of the discrete Liouville equation on graphs satisfying polynomial volume growth conditions. By developing discrete algebraic inequalities to overcome the absence of a classical chain rule, we prove that no non-trivial stable solution exists whenever the volume growth order $d$ satisfies $d < 10$.
+                        </div>
+                    </article>
+
+                    <!-- Paper 2 -->
+                    <article class="pub-item" data-category="pde">
+                        <div class="pub-header">
+                            <span class="badge badge-pde">Analysis on Graphs</span>
+                            <span class="badge badge-year">2026</span>
+                        </div>
+                        <div class="pub-title">
+                            <a href="https://arxiv.org/abs/2610.15275" target="_blank" rel="noopener">
+                                Nonexistence of Stable Solutions to Lane–Emden Equations on Graphs with Polynomial Volume Growth
+                            </a>
+                        </div>
+                        <div class="pub-authors"><strong>Weiqi Guan</strong></div>
+                        <div class="pub-venue">arXiv preprint arXiv:2610.15275</div>
+                        <div class="pub-actions">
+                            <a href="https://arxiv.org/abs/2610.15275" target="_blank" rel="noopener" class="btn-link">arXiv</a>
+                            <a href="https://arxiv.org/pdf/2610.15275" target="_blank" rel="noopener" class="btn-link">PDF</a>
+                            <button class="btn-link toggle-abs">Abstract</button>
+                        </div>
+                        <div class="pub-abstract">
+                            We study stable solutions of the discrete Lane–Emden equation. Establishing suitable algebraic substitutes for differential identities combined with stability conditions and cutoff arguments, we obtain nonexistence results in a range of exponents analogous to the classical Joseph–Lundgren range, and derive a lower bound for the discrete Sobolev best constant.
+                        </div>
+                    </article>
+
+                    <!-- Paper 3 -->
+                    <article class="pub-item" data-category="pde">
+                        <div class="pub-header">
+                            <span class="badge badge-pde">Variational Methods</span>
+                            <span class="badge badge-year">2026</span>
+                        </div>
+                        <div class="pub-title">
+                            <a href="https://arxiv.org/abs/2602.13978" target="_blank" rel="noopener">
+                                Constrained Variational Problems on Perturbed Lattice Graphs
+                            </a>
+                        </div>
+                        <div class="pub-authors"><strong>Weiqi Guan</strong></div>
+                        <div class="pub-venue">arXiv preprint arXiv:2602.13978</div>
+                        <div class="pub-actions">
+                            <a href="https://arxiv.org/abs/2602.13978" target="_blank" rel="noopener" class="btn-link">arXiv</a>
+                            <a href="https://arxiv.org/pdf/2602.13978" target="_blank" rel="noopener" class="btn-link">PDF</a>
+                            <button class="btn-link toggle-abs">Abstract</button>
+                        </div>
+                        <div class="pub-abstract">
+                            We analyze constrained variational problems on perturbed lattice graphs obtained by deleting or adding finitely many edges. We establish sharp mass thresholds for the existence and nonexistence of ground state normalized solutions as well as extremals in the Sobolev critical regime.
+                        </div>
+                    </article>
+
+                    <!-- Paper 4 -->
+                    <article class="pub-item" data-category="gnn">
+                        <div class="pub-header">
+                            <span class="badge badge-gnn">Graph Neural Networks</span>
+                            <span class="badge badge-year">2025</span>
+                        </div>
+                        <div class="pub-title">
+                            <a href="https://arxiv.org/abs/2512.08475" target="_blank" rel="noopener">
+                                Solving Oversmoothing in GNNs via Nonlocal Message Passing: Algebraic Smoothing and Depth Scalability
+                            </a>
+                        </div>
+                        <div class="pub-authors"><strong>Weiqi Guan</strong>, Junlin He</div>
+                        <div class="pub-venue">arXiv preprint arXiv:2512.08475</div>
+                        <div class="pub-actions">
+                            <a href="https://arxiv.org/abs/2512.08475" target="_blank" rel="noopener" class="btn-link">arXiv</a>
+                            <a href="https://arxiv.org/pdf/2512.08475" target="_blank" rel="noopener" class="btn-link">PDF</a>
+                            <button class="btn-link toggle-abs">Abstract</button>
+                        </div>
+                        <div class="pub-abstract">
+                            We examine the interplay between Layer Normalization placement and over-smoothing in deep GNNs, proposing a parameter-efficient nonlocal message passing mechanism that transitions feature dynamics from exponential collapse to algebraic smoothing, enabling scalable deep GNN architectures.
+                        </div>
+                    </article>
+
+                    <!-- Paper 5 -->
+                    <article class="pub-item" data-category="gnn">
+                        <div class="pub-header">
+                            <span class="badge badge-gnn">Graph Neural Networks</span>
+                            <span class="badge badge-year">2025</span>
+                        </div>
+                        <div class="pub-title">
+                            <a href="https://arxiv.org/abs/2512.06782" target="_blank" rel="noopener">
+                                Measuring Over-smoothing beyond Dirichlet Energy
+                            </a>
+                        </div>
+                        <div class="pub-authors"><strong>Weiqi Guan</strong>, Zihao Shi</div>
+                        <div class="pub-venue">arXiv preprint arXiv:2512.06782</div>
+                        <div class="pub-actions">
+                            <a href="https://arxiv.org/abs/2512.06782" target="_blank" rel="noopener" class="btn-link">arXiv</a>
+                            <a href="https://arxiv.org/pdf/2512.06782" target="_blank" rel="noopener" class="btn-link">PDF</a>
+                            <button class="btn-link toggle-abs">Abstract</button>
+                        </div>
+                        <div class="pub-abstract">
+                            To overcome the restriction of Dirichlet energy to first-order feature differences, we introduce a generalized family of higher-order derivative energies on weighted graphs. We establish their axiomatic validity, norm equivalence, spectral filtering properties, and sharp exponential decay rates governed by the Laplacian spectral gap.
+                        </div>
+                    </article>
+
+                    <!-- Paper 6 -->
+                    <article class="pub-item" data-category="pde">
+                        <div class="pub-header">
+                            <span class="badge badge-pde">Analysis on Graphs</span>
+                            <span class="badge badge-year">2025</span>
+                        </div>
+                        <div class="pub-title">
+                            <a href="https://arxiv.org/abs/2507.04204" target="_blank" rel="noopener">
+                                Existence of Normalized Solutions to Nonlinear Schrödinger Equations with Potential on Lattice Graphs
+                            </a>
+                        </div>
+                        <div class="pub-authors"><strong>Weiqi Guan</strong></div>
+                        <div class="pub-venue">arXiv preprint arXiv:2507.04204</div>
+                        <div class="pub-actions">
+                            <a href="https://arxiv.org/abs/2507.04204" target="_blank" rel="noopener" class="btn-link">arXiv</a>
+                            <a href="https://arxiv.org/pdf/2507.04204" target="_blank" rel="noopener" class="btn-link">PDF</a>
+                            <button class="btn-link toggle-abs">Abstract</button>
+                        </div>
+                        <div class="pub-abstract">
+                            We study the existence of normalized ground state solutions to nonlinear Schrödinger equations with trapping or decaying potentials on integer lattice graphs $\mathbb{Z}^d$ across mass-subcritical, mass-critical, and mass-supercritical regimes.
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <!-- Patents & Education -->
+            <section id="patents" class="section-card">
+                <h2 class="section-title">Patents &amp; Education</h2>
+                <ul class="simple-list">
+                    <li>
+                        <strong>Chinese Invention Patent:</strong> 视网膜下积液区分割与体积计算方法、系统、产品及终端 (Segmentation and Volume Calculation Method, System, Product, and Terminal for Subretinal Fluid Regions)
+                    </li>
+                    <li>
+                        <strong>2022 – Present:</strong> Ph.D. Candidate in Mathematics, School of Mathematical Sciences, Fudan University
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 Weiqi Guan · Last updated December 2026</p>
+    </footer>
+
+    <!-- 交互脚本：深色模式、论文分类筛选、摘要展开 -->
+    <script>
+        // 1. 深色/浅色主题切换
+        const themeToggle = document.getElementById('themeToggle');
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️ Light';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (isDark) {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙 Dark';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️ Light';
+            }
+        });
+
+        // 2. 论文分类筛选 (All / Graph PDEs / Graph ML)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const pubItems = document.querySelectorAll('.pub-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+
+                pubItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // 3. 论文摘要折叠/展开
+        document.querySelectorAll('.toggle-abs').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const abstractBox = btn.closest('.pub-item').querySelector('.pub-abstract');
+                abstractBox.classList.toggle('show');
+                btn.textContent = abstractBox.classList.contains('show') ? 'Hide Abstract' : 'Abstract';
+            });
+        });
+    </script>
 </body>
 </html>
